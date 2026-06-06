@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohd Muzahid Raza — Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#07080f;
+    --bg2:#0d0f1c;
+    --bg3:#12152a;
+    --blue:#4f8ef7;
+    --purple:#9b6dfa;
+    --grad:linear-gradient(135deg,#4f8ef7,#9b6dfa);
+    --text:#e8eaf6;
+    --muted:#8892b0;
+    --border:rgba(79,142,247,0.15);
+    --card:rgba(13,15,28,0.8);
+    --glow:rgba(79,142,247,0.25);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+
+  /* Custom cursor */
+  .cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--blue);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .2s,height .2s,opacity .2s}
+  .cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(79,142,247,0.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .15s ease-out,width .2s,height .2s}
+
+  /* Scroll progress */
+  #progress{position:fixed;top:0;left:0;height:2px;background:var(--grad);z-index:10000;width:0%;transition:width .1s}
+
+  /* Navbar */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
+  nav.scrolled{background:rgba(7,8,15,0.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.75rem 2rem}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.02em}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-size:.85rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--blue)}
+  .nav-cta{font-size:.85rem;font-weight:500;padding:.5rem 1.25rem;border:1px solid var(--blue);color:var(--blue);border-radius:6px;text-decoration:none;transition:all .2s;letter-spacing:0.03em}
+  .nav-cta:hover{background:var(--blue);color:#07080f}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all .3s}
+
+  /* Canvas bg */
+  #canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:.5}
+
+  /* Sections */
+  section{position:relative;z-index:1}
+
+  /* Hero */
+  #hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem}
+  .hero-inner{max-width:800px}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(79,142,247,.3);border-radius:100px;padding:.4rem 1rem;margin-bottom:1.5rem;font-weight:500}
+  .hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+  h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:1rem}
+  .name-grad{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .typing-wrap{font-family:'Syne',sans-serif;font-size:clamp(1.1rem,3vw,1.5rem);font-weight:600;color:var(--muted);margin-bottom:1.5rem;min-height:2rem}
+  #typed{color:var(--purple)}
+  #cursor-blink{display:inline-block;width:2px;height:1.2em;background:var(--purple);vertical-align:middle;margin-left:2px;animation:blink .7s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero-desc{font-size:1.05rem;color:var(--muted);line-height:1.8;max-width:580px;margin:0 auto 2.5rem;font-weight:300}
+  .hero-achievement{background:linear-gradient(135deg,rgba(79,142,247,.1),rgba(155,109,250,.1));border:1px solid rgba(155,109,250,.25);border-radius:12px;padding:1rem 1.5rem;margin-bottom:2.5rem;font-size:.92rem;line-height:1.6}
+  .hero-achievement strong{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;background:var(--grad);color:#07080f;font-weight:700;font-family:'Syne',sans-serif;font-size:.9rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .25s;box-shadow:0 0 30px var(--glow)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px var(--glow)}
+  .btn-outline{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;border:1px solid var(--border);color:var(--text);font-weight:500;font-size:.9rem;border-radius:8px;text-decoration:none;transition:all .25s}
+  .btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+  .hero-socials{display:flex;justify-content:center;gap:1rem;margin-top:2rem}
+  .social-link{display:flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--muted);text-decoration:none;padding:.5rem .9rem;border:1px solid var(--border);border-radius:6px;transition:all .2s;font-weight:500}
+  .social-link:hover{color:var(--blue);border-color:rgba(79,142,247,.4);background:rgba(79,142,247,.06)}
+  .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;animation:float 2.5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+  .scroll-hint svg{width:18px;height:18px;stroke:var(--muted)}
+
+  /* Section layout */
+  .section{padding:6rem 2rem}
+  .container{max-width:1000px;margin:0 auto}
+  .section-label{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:.6rem}
+  .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:.6rem}
+  .section-title .accent{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .section-line{width:48px;height:2px;background:var(--grad);margin-bottom:3rem;border-radius:2px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .about-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem;font-size:.97rem}
+  .about-text p:last-child{margin-bottom:0}
+  .about-text strong{color:var(--text);font-weight:600}
+  .edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;backdrop-filter:blur(10px)}
+  .edu-card .icon{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,rgba(79,142,247,.2),rgba(155,109,250,.2));display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.2rem}
+  .edu-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.3rem}
+  .edu-card .uni{color:var(--blue);font-size:.88rem;font-weight:500;margin-bottom:.25rem}
+  .edu-card .duration{color:var(--muted);font-size:.8rem}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .skill-group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;backdrop-filter:blur(10px)}
+  .skill-group-title{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--blue);letter-spacing:.05em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+  .skill-group-title::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--blue)}
+  .skill-item{margin-bottom:1rem}
+  .skill-item:last-child{margin-bottom:0}
+  .skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+  .skill-name{font-size:.88rem;font-weight:500;color:var(--text)}
+  .skill-pct{font-size:.78rem;color:var(--muted);font-weight:500}
+  .skill-bar{height:4px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden}
+  .skill-fill{height:100%;border-radius:100px;background:var(--grad);width:0%;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+  .tag-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+  .tag{font-size:.78rem;padding:.3rem .7rem;border-radius:100px;background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.2);color:var(--blue);font-weight:500}
+
+  /* Projects */
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;backdrop-filter:blur(10px);transition:all .3s;position:relative;overflow:hidden;cursor:pointer}
+  .project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(79,142,247,.04),rgba(155,109,250,.04));opacity:0;transition:opacity .3s}
+  .project-card:hover{transform:translateY(-4px);border-color:rgba(79,142,247,.4);box-shadow:0 20px 60px rgba(79,142,247,.12)}
+  .project-card:hover::before{opacity:1}
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+  .project-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,rgba(79,142,247,.2),rgba(155,109,250,.2));display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+  .project-links{display:flex;gap:.5rem}
+  .project-link{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .2s;font-size:.85rem}
+  .project-link:hover{color:var(--blue);border-color:rgba(79,142,247,.4)}
+  .project-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.3rem;letter-spacing:-0.01em}
+  .project-type{font-size:.78rem;color:var(--purple);font-weight:500;margin-bottom:.8rem}
+  .project-card p{font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+  .project-stack{display:flex;flex-wrap:wrap;gap:.4rem}
+  .stack-tag{font-size:.72rem;padding:.25rem .6rem;border-radius:4px;background:rgba(155,109,250,.08);border:1px solid rgba(155,109,250,.2);color:#c4a7ff;font-weight:500;font-family:monospace}
+
+  /* Certifications */
+  .certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;backdrop-filter:blur(10px);transition:all .25s}
+  .cert-card:hover{border-color:rgba(79,142,247,.4);transform:translateY(-2px)}
+  .cert-icon{width:38px;height:38px;min-width:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .cert-icon.sf{background:linear-gradient(135deg,rgba(0,161,223,.2),rgba(0,112,162,.2))}
+  .cert-icon.java{background:linear-gradient(135deg,rgba(79,142,247,.2),rgba(79,142,247,.05))}
+  .cert-info h4{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:.2rem}
+  .cert-info span{font-size:.78rem;color:var(--muted)}
+
+  /* Achievements */
+  .achieve-list{display:flex;flex-direction:column;gap:1rem}
+  .achieve-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;backdrop-filter:blur(10px);transition:all .25s}
+  .achieve-item:hover{border-color:rgba(155,109,250,.3);transform:translateX(4px)}
+  .achieve-dot{width:8px;height:8px;min-width:8px;border-radius:50%;background:var(--grad);margin-top:.4rem}
+  .achieve-item p{font-size:.92rem;color:var(--muted);line-height:1.75}
+  .achieve-item strong{color:var(--text)}
+
+  /* Learning */
+  .learning-grid{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.5rem}
+  .learning-tag{font-size:.85rem;padding:.5rem 1rem;border-radius:8px;background:linear-gradient(135deg,rgba(79,142,247,.06),rgba(155,109,250,.06));border:1px dashed rgba(155,109,250,.3);color:var(--purple);font-weight:500;display:flex;align-items:center;gap:.4rem}
+  .learning-tag::before{content:'→';font-size:.8rem;opacity:.7}
+
+  /* Footer */
+  footer{padding:3rem 2rem;border-top:1px solid var(--border);text-align:center}
+  footer p{font-size:.82rem;color:var(--muted)}
+  footer span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:600}
+
+  /* Fade-in animation */
+  .fade-up{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+
+  /* Grid glow orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+  .orb1{width:500px;height:500px;background:rgba(79,142,247,.07);top:-100px;left:-100px}
+  .orb2{width:400px;height:400px;background:rgba(155,109,250,.07);bottom:0;right:-100px}
+
+  @media(max-width:768px){
+    .about-grid,.skills-grid,.projects-grid,.certs-grid{grid-template-columns:1fr}
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+    nav.nav-open .nav-links{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(7,8,15,.97);padding:6rem 2rem 2rem;gap:2rem;align-items:center;justify-content:center;z-index:999}
+    nav.nav-open .nav-cta{display:block}
+    h1{font-size:2.4rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<canvas id="canvas"></canvas>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="progress"></div>
+
+<nav id="navbar">
+  <div class="logo">M.M. Raza</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+  </ul>
+  <a href="#" class="nav-cta" id="downloadBtn">Download CV</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🚀 Open to Internships & Entry-Level Roles</div>
+    <h1>
+      <span class="name-grad">Mohd Muzahid</span><br>Raza
+    </h1>
+    <div class="typing-wrap">
+      <span id="typed"></span><span id="cursor-blink"></span>
+    </div>
+    <p class="hero-desc">
+      Computer Science undergraduate building production-grade Java web applications with Spring Boot and MongoDB. Certified Salesforce developer with hands-on full-stack experience.
+    </p>
+    <div class="hero-achievement">
+      🏆 <strong>Dual Salesforce Certified</strong> — Agentforce Specialist & Platform Developer, demonstrating enterprise-grade CRM development proficiency with Apex and Lightning Web Components.
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        View My Work
+      </a>
+      <a href="#" class="btn-outline" id="downloadBtn2">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download Resume
+      </a>
+    </div>
+    <div class="hero-socials">
+      <a href="https://linkedin.com/in/mohd-muzahid-raza" target="_blank" class="social-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/mohdmuzahidraza" target="_blank" class="social-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:razamuzahid143@gmail.com" class="social-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section fade-up" id="about">
+  <div class="container">
+    <p class="section-label">Background</p>
+    <h2 class="section-title">About <span class="accent">Me</span></h2>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Computer Science undergraduate</strong> at LNCT University (B.Tech, 2027) with a passion for building scalable, well-structured web applications. My core stack is <strong>Java + Spring Boot</strong> on the backend, paired with clean frontend work using HTML, CSS, and JavaScript.</p>
+        <p>Beyond Java, I hold <strong>dual Salesforce certifications</strong> — Agentforce Specialist and Platform Developer — reflecting my depth in enterprise CRM development using Apex and Lightning Web Components (LWC).</p>
+        <p>I'm actively expanding into <strong>Spring Security, JWT, Docker, and System Design</strong> to round out my backend expertise and prepare for industry-level engineering roles.</p>
+      </div>
+      <div class="edu-card">
+        <div class="icon">🎓</div>
+        <h3>Bachelor of Technology</h3>
+        <p class="uni">Computer Science &amp; Engineering</p>
+        <p style="color:var(--muted);font-size:.88rem;margin:.4rem 0 .2rem">LNCT University, Bhopal, MP</p>
+        <p class="duration">Aug 2023 – Jun 2027</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section fade-up" id="skills" style="background:linear-gradient(180deg,transparent,rgba(79,142,247,.03),transparent)">
+  <div class="container">
+    <p class="section-label">Technical Expertise</p>
+    <h2 class="section-title">Skills &amp; <span class="accent">Technologies</span></h2>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-title">Languages &amp; Databases</div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Java</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">HTML &amp; CSS</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">SQL</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">MongoDB</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Frameworks &amp; APIs</div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Spring Boot</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Spring MVC</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Spring Data</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">REST APIs</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div></div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Salesforce Platform</div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Apex</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Lightning Web Components</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Agentforce</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Platform Developer</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div></div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Concepts &amp; Tools</div>
+        <div class="tag-list">
+          <span class="tag">OOP</span>
+          <span class="tag">MVC Architecture</span>
+          <span class="tag">CRUD Operations</span>
+          <span class="tag">Database Design</span>
+          <span class="tag">Responsive Web Design</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">Postman</span>
+          <span class="tag">IntelliJ IDEA</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Salesforce Trailhead</span>
+        </div>
+        <div style="margin-top:1.5rem">
+          <p style="font-size:.8rem;color:var(--muted);margin-bottom:.6rem;font-weight:500">Currently Learning</p>
+          <div class="tag-list">
+            <span class="tag" style="border-color:rgba(155,109,250,.3);color:var(--purple);background:rgba(155,109,250,.06)">Spring Security</span>
+            <span class="tag" style="border-color:rgba(155,109,250,.3);color:var(--purple);background:rgba(155,109,250,.06)">JWT Authentication</span>
+            <span class="tag" style="border-color:rgba(155,109,250,.3);color:var(--purple);background:rgba(155,109,250,.06)">Docker</span>
+            <span class="tag" style="border-color:rgba(155,109,250,.3);color:var(--purple);background:rgba(155,109,250,.06)">System Design</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section fade-up" id="projects">
+  <div class="container">
+    <p class="section-label">Work</p>
+    <h2 class="section-title">Featured <span class="accent">Projects</span></h2>
+    <div class="section-line"></div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🚗</div>
+          <div class="project-links">
+            <a href="https://github.com/mohdmuzahidraza/Car-Rental-System" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Car Rental System</h3>
+        <p class="project-type">Full-Stack Web Application</p>
+        <p>End-to-end car rental management system with car inventory, booking, and return workflows. Built on MVC architecture with clean separation of Controller, Service, and Repository layers. Responsive frontend interfaces with full CRUD operations.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">Spring Boot</span>
+          <span class="stack-tag">Spring MVC</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">HTML</span>
+          <span class="stack-tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🖥️</div>
+          <div class="project-links">
+            <a href="https://github.com/mohdmuzahidraza" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Personal Portfolio</h3>
+        <p class="project-type">Responsive Web Application</p>
+        <p>Mobile-first responsive portfolio showcasing projects, certifications, and skills. Built with semantic HTML5, CSS3 Flexbox/Grid for cross-device compatibility. Interactive UI elements and smooth navigation using vanilla JavaScript.</p>
+        <div class="project-stack">
+          <span class="stack-tag">HTML5</span>
+          <span class="stack-tag">CSS3</span>
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">Flexbox</span>
+          <span class="stack-tag">Grid</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section fade-up" id="certifications" style="background:linear-gradient(180deg,transparent,rgba(155,109,250,.03),transparent)">
+  <div class="container">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifi<span class="accent">cations</span></h2>
+    <div class="section-line"></div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon sf">☁️</div>
+        <div class="cert-info">
+          <h4>Agentforce Specialist</h4>
+          <span>Salesforce Trailhead</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon sf">⚡</div>
+        <div class="cert-info">
+          <h4>Platform Developer</h4>
+          <span>Salesforce Trailhead</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon java">☕</div>
+        <div class="cert-info">
+          <h4>Spring 5 Basics with Spring Boot</h4>
+          <span>Infosys Springboard</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon java">🖥️</div>
+        <div class="cert-info">
+          <h4>JavaServer Pages (JSP)</h4>
+          <span>Infosys Springboard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section fade-up" id="achievements">
+  <div class="container">
+    <p class="section-label">Highlights</p>
+    <h2 class="section-title">Achieve<span class="accent">ments</span></h2>
+    <div class="section-line"></div>
+    <div class="achieve-list">
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <p>Earned <strong>dual Salesforce certifications</strong> (Agentforce Specialist &amp; Platform Developer), demonstrating proficiency in enterprise CRM development with Apex and Lightning Web Components (LWC).</p>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <p>Completed <strong>structured backend development coursework</strong> covering Core Java, Spring Boot, REST API design, and database fundamentals through Infosys Springboard.</p>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <p>Actively <strong>building full-stack projects</strong> and solving engineering problems to strengthen skills in Java web development and prepare for industry-level roles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; Built by <span>Mohd Muzahid Raza</span> · B.Tech CS&E, LNCT University 2027</p>
+  <p style="margin-top:.5rem;font-size:.78rem">razamuzahid143@gmail.com</p>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('a,button,.project-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';cur.style.opacity='.5';ring.style.width='50px';ring.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';cur.style.opacity='1';ring.style.width='36px';ring.style.height='36px'});
+});
+
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const p=document.getElementById('progress');
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  p.style.width=pct+'%';
+  const nav=document.getElementById('navbar');
+  window.scrollY>50?nav.classList.add('scrolled'):nav.classList.remove('scrolled');
+});
+
+// Hamburger
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navbar').classList.toggle('nav-open');
+});
+
+// Typing effect
+const roles=['Full-Stack Developer','Spring Boot Engineer','Salesforce Developer','Java Backend Engineer'];
+let ri=0,ci=0,del=false;
+function type(){
+  const r=roles[ri];
+  const el=document.getElementById('typed');
+  if(!del){
+    el.textContent=r.slice(0,ci+1);ci++;
+    if(ci===r.length){del=true;setTimeout(type,1800);return}
+  } else {
+    el.textContent=r.slice(0,ci-1);ci--;
+    if(ci===0){del=false;ri=(ri+1)%roles.length;setTimeout(type,300);return}
+  }
+  setTimeout(type,del?60:100);
+}
+type();
+
+// Fade-in on scroll
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:.12});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// Skill bars on scroll
+const skillObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach(bar=>{
+        bar.style.width=bar.dataset.pct+'%';
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.skills-grid').forEach(el=>skillObs.observe(el));
+
+// Canvas particle network
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;init()}
+function init(){
+  pts=[];
+  const n=Math.floor(W*H/18000);
+  for(let i=0;i<n;i++){
+    pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.5});
+  }
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(79,142,247,0.6)';
+    ctx.fill();
+  });
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<130){
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x,pts[i].y);
+        ctx.lineTo(pts[j].x,pts[j].y);
+        const a=(1-d/130)*.25;
+        ctx.strokeStyle=`rgba(79,142,247,${a})`;
+        ctx.lineWidth=.6;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize',resize);
+resize();
+draw();
+
+// Download button — generates a simple resume text for download
+function downloadResume(){
+  const content=`MOHD MUZAHID RAZA
+razamuzahid143@gmail.com | LinkedIn | GitHub
+
+SUMMARY
+Motivated Computer Science undergraduate (B.Tech, LNCT University, 2027) with practical experience building Java-based web applications using Spring Boot and MongoDB. Certified in Salesforce development (Apex, LWC) and backend frameworks.
+
+EDUCATION
+B.Tech in Computer Science & Engineering — LNCT University, Bhopal, MP (Aug 2023 – Jun 2027)
+
+PROJECTS
+Car Rental System — Java · Spring Boot · MVC · HTML · CSS · MySQL
+Full-stack car rental management with MVC architecture, CRUD operations, and responsive frontend.
+
+Personal Portfolio — HTML · CSS · JavaScript
+Mobile-first responsive portfolio with semantic HTML5, CSS3 Flexbox/Grid, and vanilla JS.
+
+SKILLS
+Languages & Databases: Java, HTML, CSS, JavaScript, SQL, MongoDB
+Frameworks: Spring Boot, Spring MVC, Spring Data, REST APIs
+Salesforce: Apex, LWC, Agentforce, Platform Developer
+Tools: Git, GitHub, VS Code, IntelliJ IDEA, Postman
+
+CERTIFICATIONS
+- Agentforce Specialist — Salesforce Trailhead
+- Platform Developer — Salesforce Trailhead
+- Spring 5 Basics with Spring Boot — Infosys Springboard
+- JavaServer Pages (JSP) — Infosys Springboard
+
+ACHIEVEMENTS
+- Dual Salesforce certifications demonstrating enterprise CRM proficiency
+- Completed backend coursework: Core Java, Spring Boot, REST APIs, Database Design
+- Actively building full-stack projects for industry readiness`;
+  const blob=new Blob([content],{type:'text/plain'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='Mohd_Muzahid_Raza_Resume.txt';a.click();
+  URL.revokeObjectURL(url);
+}
+document.getElementById('downloadBtn').addEventListener('click',e=>{e.preventDefault();downloadResume()});
+document.getElementById('downloadBtn2').addEventListener('click',e=>{e.preventDefault();downloadResume()});
+</script>
+</body>
+</html>
