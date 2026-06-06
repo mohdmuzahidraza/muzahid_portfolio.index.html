@@ -53,5 +53,5 @@ Your site goes live at https://mohdmuzahidraza.github.io/portfolio
 🔗 Connect
 
 📧 Email: razamuzahid143@gmail.com
-💼 LinkedIn: linkedin.com/in/mohd-muzahid-raza
-🐙 GitHub: github.com/mohdmuzahidraza
+          💼 LinkedIn: linkedin.com/in/mohd-muzahid-raza
+                 🐙 GitHub: github.com/mohdmuzahidraza
